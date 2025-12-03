@@ -42,7 +42,7 @@ fi
 
 # 添加远程仓库
 echo "🔗 添加远程仓库..."
-git remote add origin https://github.com/$GITHUB_USERNAME/$REPO_NAME.git
+git remote add origin git@github.com:$GITHUB_USERNAME/$REPO_NAME.git
 
 # 显示远程仓库信息
 echo "✅ 远程仓库已配置:"
@@ -90,10 +90,13 @@ else
     echo ""
     echo "💡 解决方案:"
     echo "   1. 确保已在GitHub创建仓库"
-    echo "   2. 使用Personal Access Token:"
-    echo "      git remote set-url origin https://YOUR_TOKEN@github.com/$GITHUB_USERNAME/$REPO_NAME.git"
-    echo "      git push -u origin main"
-    echo "   3. 或配置SSH密钥（推荐）"
+    echo "   2. 确保已配置SSH密钥:"
+    echo "      ssh-keygen -t ed25519 -C \"your_email@example.com\""
+    echo "      cat ~/.ssh/id_ed25519.pub  # 复制公钥到GitHub"
+    echo "   3. 测试SSH连接:"
+    echo "      ssh -T git@github.com"
+    echo "   4. 如需使用HTTPS，修改远程URL:"
+    echo "      git remote set-url origin https://github.com/$GITHUB_USERNAME/$REPO_NAME.git"
     echo ""
     echo "📖 详细指南请查看: docs/github_upload_guide.md"
 fi
